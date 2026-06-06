@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50 text-slate-900">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manas: Student Mental Wellness & Cognitive Tracker</title>
+    
+    <!-- Google Fonts for Relaxed Quicksand & Chewy Sizing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Load Local Tailwind CSS (Offline Mandate) -->
+    <link rel="stylesheet" href="css/tailwind.min.css">
+    
+    <!-- Load Calming Theme Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-full flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-200/80 bg-white/40 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-9 w-9 rounded-xl overflow-hidden shadow-md border border-amber-900/10 bg-white">
+                    <img src="assets/logo.png" alt="Manas Logo" class="h-full w-full object-cover">
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight title-t1">
+                        Manas
+                    </h1>
+                </div>
+            </div>
+            <div class="text-xs text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full font-semibold">
+                Student Wellness Hub
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
+        
+        <!-- Wizard Navigation Progress Bar -->
+        <div id="wizard-progress" class="mb-8 flex items-center justify-between max-w-md mx-auto w-full">
+            <div class="flex items-center space-x-2">
+                <div class="progress-step active h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold text-white" id="step-dot-1">1</div>
+                <span class="text-sm text-slate-600 font-bold hidden sm:inline">Profile</span>
+            </div>
+            <div class="h-px bg-slate-200 flex-grow mx-2"></div>
+            <div class="flex items-center space-x-2">
+                <div class="progress-step h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500" id="step-dot-2">2</div>
+                <span class="text-sm text-slate-500 font-bold hidden sm:inline">Check-in</span>
+            </div>
+            <div class="h-px bg-slate-200 flex-grow mx-2"></div>
+            <div class="flex items-center space-x-2">
+                <div class="progress-step h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500" id="step-dot-3">3</div>
+                <span class="text-sm text-slate-500 font-bold hidden sm:inline">Habits</span>
+            </div>
+            <div class="h-px bg-slate-200 flex-grow mx-2"></div>
+            <div class="flex items-center space-x-2">
+                <div class="progress-step h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500" id="step-dot-4">4</div>
+                <span class="text-sm text-slate-500 font-bold hidden sm:inline">Cognitive</span>
+            </div>
+            <div class="h-px bg-slate-200 flex-grow mx-2"></div>
+            <div class="flex items-center space-x-2">
+                <div class="progress-step h-6 w-6 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-500" id="step-dot-5">5</div>
+                <span class="text-sm text-slate-500 font-bold hidden sm:inline">Results</span>
+            </div>
+        </div>
+
+        <!-- STAGE WIZARD CONTENTS -->
+        <div id="wizard-panels" class="flex-grow">
+            
+            <!-- PANEL 1: INTAKE & PROFILE -->
+            <div id="panel-1" class="interactive-card rounded-2xl p-6 sm:p-8 space-y-6 animate-fade-in">
+                <div class="text-center space-y-2 max-w-lg mx-auto">
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-800">Welcome to Manas</h2>
+                    <p class="text-sm text-slate-500">
+                        Let's start by understanding your academic context. This helps customize your ergonomics and recovery schedule.
+                    </p>
+                </div>
+                
+                <div class="space-y-4 max-w-md mx-auto">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 font-heading">Your Name</label>
+                        <input type="text" id="input-name" placeholder="Enter your name" class="w-full text-sm rounded-lg border border-slate-200 bg-white py-2.5 px-3 focus:outline-none focus:border-emerald-500 text-slate-850 font-medium">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 font-heading">Academic / Exam Stream</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="input-stream" value="UPSC" checked class="sr-only peer">
+                                <div class="option-pill text-xs text-center py-2.5 px-3 rounded-lg font-medium">UPSC / Civil Services</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="input-stream" value="Engineering" class="sr-only peer">
+                                <div class="option-pill text-xs text-center py-2.5 px-3 rounded-lg font-medium">Coding & Tech</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="input-stream" value="Medical" class="sr-only peer">
+                                <div class="option-pill text-xs text-center py-2.5 px-3 rounded-lg font-medium">Medical / NEET</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="input-stream" value="School" class="sr-only peer">
+                                <div class="option-pill text-xs text-center py-2.5 px-3 rounded-lg font-medium">School / Boards</div>
+                            </label>
+                            <label class="cursor-pointer col-span-2">
+                                <input type="radio" name="input-stream" value="Other" class="sr-only peer">
+                                <div class="option-pill text-xs text-center py-2.5 px-3 rounded-lg font-medium">Other (Specify Below)</div>
+                            </label>
+                        </div>
+                        
+                        <!-- Specifications dialogue box open when Other selected -->
+                        <div id="other-stream-container" class="hidden mt-3 animate-fade-in p-3 rounded-xl bg-emerald-50 border border-emerald-250">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-800 mb-1 font-heading">Your Specified Activity:</label>
+                            <div class="flex items-center space-x-2">
+                                <input type="text" id="input-other-stream" readonly class="w-full text-sm rounded-lg border border-emerald-300 bg-white/80 py-2 px-3 text-slate-800 font-bold focus:outline-none cursor-pointer" placeholder="Click to specify what you're doing" onclick="openOtherStreamModal()">
+                                <button type="button" onclick="openOtherStreamModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-all shadow-sm">
+                                    Edit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 font-heading">Target Goal / Exam Details</label>
+                        <input type="text" id="input-target" placeholder="e.g., Board Exams 2026, Semester Mock, UPSC Mains" class="w-full text-sm rounded-lg border border-slate-200 bg-white py-2.5 px-3 focus:outline-none focus:border-emerald-500 text-slate-850 font-medium">
+                    </div>
+                    
+                    <button onclick="goToStep(2)" class="w-full flex items-center justify-center py-3 rounded-xl btn-calm-green font-semibold text-sm transition-all duration-300 shadow-md mt-6 active:scale-98">
+                        Begin Check-in
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 2: CONVERSATIONAL MOOD BUBBLES -->
+            <div id="panel-2" class="hidden interactive-card rounded-2xl p-6 sm:p-8 space-y-6 animate-fade-in">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-800">Mindful Check-in</h2>
+                    <p class="text-sm text-slate-500">A quick friendly check to see how your mind is doing today.</p>
+                </div>
+
+                <!-- Chat Log Area -->
+                <div class="max-w-md mx-auto bg-slate-50 rounded-xl p-4 border border-slate-200 min-h-[180px] flex flex-col justify-end space-y-3" id="chat-container">
+                    <!-- Dynamic chat dialogue will bubble here -->
+                </div>
+
+                <!-- Interactive Chat Options -->
+                <div class="max-w-md mx-auto" id="chat-options-container">
+                    <!-- Dynamic response buttons injected here -->
+                </div>
+            </div>
+
+            <!-- PANEL 3: HABITS & STUDY SCHEDULE -->
+            <div id="panel-3" class="hidden interactive-card rounded-2xl p-6 sm:p-8 space-y-6 animate-fade-in">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-800">Study Habits & Ergonomics</h2>
+                    <p class="text-sm text-slate-500">Staring at screens or books without breaks is the leading cause of cognitive burnout.</p>
+                </div>
+
+                <div class="space-y-5 max-w-md mx-auto">
+                    <!-- Study Hours -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Study Hours</label>
+                            <span class="text-xs font-bold font-mono text-emerald-600" id="label-study-hours">6 hrs</span>
+                        </div>
+                        <input type="range" id="input-study-hours" min="1" max="16" value="6" step="0.5" class="w-full" oninput="document.getElementById('label-study-hours').innerText = this.value + ' hrs'">
+                    </div>
+
+                    <!-- Sitting Stretch -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Continuous Desk Sitting</label>
+                            <span class="text-xs font-bold font-mono text-emerald-600" id="label-sitting-duration">1.5 hrs</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mb-1">How long do you sit in one place staring at monitors or books?</p>
+                        <input type="range" id="input-sitting-duration" min="0.5" max="6" value="1.5" step="0.5" class="w-full" oninput="document.getElementById('label-sitting-duration').innerText = this.value + ' hrs'">
+                    </div>
+
+                    <!-- Intensity -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Study Intensity / Stress Level</label>
+                            <span class="text-xs font-bold font-mono text-emerald-600" id="label-intensity">5 / 10</span>
+                        </div>
+                        <input type="range" id="input-intensity" min="1" max="10" value="5" class="w-full" oninput="document.getElementById('label-intensity').innerText = this.value + ' / 10'">
+                    </div>
+
+                    <!-- Sleep Hours -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Night Sleep Duration</label>
+                        <input type="number" id="input-sleep-hours" min="2" max="14" value="7" step="0.5" class="w-full text-sm rounded-lg border border-slate-200 bg-white py-2 px-3 focus:outline-none focus:border-emerald-500 text-slate-850 font-bold font-mono">
+                    </div>
+
+                    <button onclick="goToStep(4)" class="w-full flex items-center justify-center py-3 rounded-xl btn-calm-green font-semibold text-sm transition-all duration-300 shadow-md mt-6 active:scale-98">
+                        Begin Cognitive Testing
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 4: COGNITIVE GAMES ASSESSMENT -->
+            <div id="panel-4" class="hidden interactive-card rounded-2xl p-6 sm:p-8 space-y-6 animate-fade-in">
+                <div class="text-center space-y-2 border-b border-slate-100 pb-4">
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-800" id="game-title">Focus Stroop Test</h2>
+                    <p class="text-sm text-slate-500" id="game-subtitle">Game 1 of 3: Selective Attention Assessment</p>
+                    
+                    <!-- Inner Game Progress -->
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-3 overflow-hidden max-w-xs mx-auto">
+                        <div class="bg-emerald-500 h-full w-0 transition-all duration-200" id="game-progress-bar"></div>
+                    </div>
+                </div>
+
+                <!-- GAME ACTIVE CONTAINER -->
+                <div class="max-w-md mx-auto w-full">
+                    <div class="game-canvas" id="game-playground">
+                        <!-- Game interfaces will be rendered dynamically here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 5: WELLNESS DASHBOARD RESULTS -->
+            <div id="panel-5" class="hidden space-y-6 animate-fade-in">
+                
+                <!-- CRITICAL STRESS WARNING BLOCK (Shown only if wellness score is very low) -->
+                <div id="dash-critical-warning" class="hidden"></div>
+                
+                <!-- Demographics Intake Info Summary -->
+                <div class="interactive-card rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-emerald-600 font-mono">Student Demographics Log</span>
+                        <h2 class="text-3xl font-black text-slate-800" id="dash-student-name">Aarav Sharma</h2>
+                        <p class="text-xs text-slate-500 mt-1 font-semibold" id="dash-student-stream">Engineering & Coding Student &bull; Target: CSE Semester Finals</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs font-semibold bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-lg text-emerald-700">
+                        <span>Current Mood:</span>
+                        <span id="dash-student-mood" class="font-bold text-emerald-800">🪫 Drained</span>
+                    </div>
+                </div>
+
+                <!-- Core Score Breakdown -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Wellness Score Badge Circle -->
+                    <div class="interactive-card rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Overall Wellness</h4>
+                        <div class="score-circle" id="dash-score-circle" style="--score-pct: 75;">
+                            <div class="score-circle-inner">
+                                <span class="text-4xl font-bold text-emerald-700 font-heading" id="dash-wellness-score">75</span>
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider mt-0.5">Wellness Score</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 max-w-[180px] font-semibold">Derived from study hours, desk ergonomics, and cognitive performance</p>
+                    </div>
+
+                    <!-- Chart.js Metric Graph -->
+                    <div class="interactive-card rounded-2xl p-6 md:col-span-2 flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Cognitive & Habit Profile</h4>
+                            <span class="text-[8px] font-mono text-slate-400 bg-slate-100 border px-1.5 py-0.5 rounded">Radar Breakdown</span>
+                        </div>
+                        <div class="h-44 relative w-full flex items-center justify-center">
+                            <canvas id="wellnessRadarChart" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Recovery Advice list from Backend -->
+                <div class="interactive-card rounded-2xl p-6 space-y-4">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <svg class="h-5 w-5 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        Tailored Recovery & Break Strategy
+                    </h4>
+                    <p class="text-xs text-slate-500">Based on your study duration, ergonomics profile, and alertness logs:</p>
+                    <ul class="space-y-3 pl-4 list-disc text-xs text-slate-700 font-medium" id="dash-advice-list">
+                        <!-- Advice items will be injected here -->
+                    </ul>
+                </div>
+
+                <!-- Stretches & Exercises Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Ergonomic Stretches -->
+                    <div class="interactive-card rounded-2xl p-6 space-y-4">
+                        <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                            Desk Ergonomic Stretches
+                        </h4>
+                        <div class="space-y-3" id="dash-stretches-list">
+                            <!-- Stretches injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Mindfulness & Stress relief -->
+                    <div class="interactive-card rounded-2xl p-6 space-y-4">
+                        <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                            <svg class="h-5 w-5 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828 9.9a5 5 0 117.072 0l-.707-.707M6.343 6.343l-.707-.707m12.728 12.728l-.707-.707" />
+                            </svg>
+                            Stress-Relief Mindfulness
+                        </h4>
+                        <div class="space-y-3" id="dash-mindfulness-list">
+                            <!-- Mindfulness injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE STRESS REDUCTION TIPS CAROUSEL -->
+                <div class="interactive-card rounded-2xl p-6 space-y-4">
+                    <h4 class="text-sm font-bold text-slate-800 flex items-center">
+                        <svg class="h-5 w-5 mr-2 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Interactive Stress Reduction Tips
+                    </h4>
+                    <p class="text-xs text-slate-500 font-semibold">Click on any card below to view detailed recovery steps and scientific efficiency levels:</p>
+                    
+                    <div class="relative w-full overflow-hidden">
+                        <!-- Horizontal Carousel Slider -->
+                        <div class="flex space-x-4 overflow-x-auto scrollbar-none pb-4" id="carousel-slides">
+                            <!-- Dynamically injected slides -->
+                        </div>
+                    </div>
+                    
+                    <!-- Expanded slide review panel -->
+                    <div id="tip-detail-box" class="hidden p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 text-slate-800 animate-fade-in space-y-3">
+                        <div class="flex justify-between items-center border-b border-emerald-100 pb-2">
+                            <h5 class="font-bold text-emerald-900 font-heading text-sm" id="tip-detail-title">Tip Title</h5>
+                            <span class="text-[10px] font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded font-mono" id="tip-detail-efficiency">Efficiency: 95%</span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-700" id="tip-detail-description">Description text...</p>
+                        <div class="text-[11px] text-slate-800 mt-2 p-3 bg-white/80 rounded-lg border border-emerald-100">
+                            <span class="font-bold text-emerald-800 uppercase tracking-wider text-[9px] block mb-1">How to perform:</span>
+                            <p class="font-medium leading-relaxed" id="tip-detail-how">Step-by-step instructions...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Report ZIP Download Button -->
+                <div class="interactive-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-800">Export Offline Wellness Package</h4>
+                        <p class="text-xs text-slate-500 font-medium">Download a ZIP pack containing your detailed report and stretch guides.</p>
+                    </div>
+                    <button id="download-zip-btn" class="flex items-center space-x-2 px-5 py-2.5 rounded-xl btn-calm-green text-xs font-bold transition-all shadow active:scale-95">
+                        <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Download Wellness ZIP</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Beautiful Dialog Box for "Other" Academic Pursuit -->
+    <div id="other-stream-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-emerald-950/40 backdrop-blur-sm p-4 animate-fade-in">
+        <div class="interactive-card max-w-md w-full bg-white rounded-2xl p-6 border-2 border-emerald-500 shadow-2xl space-y-4">
+            <div class="flex items-center space-x-3 text-emerald-800">
+                <svg class="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <h3 class="text-xl font-bold font-heading">What are you currently doing?</h3>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold leading-relaxed">
+                Please tell us about the academic stream, target exam, or course work you are currently pursuing:
+            </p>
+            <div>
+                <input type="text" id="input-modal-other-stream" placeholder="e.g., Preparing for GRE, PhD Research, Web Dev Bootcamp" class="w-full text-sm rounded-lg border border-emerald-300 focus:border-emerald-500 focus:ring-0 bg-white py-2.5 px-3 text-slate-850 font-bold focus:outline-none">
+            </div>
+            <div class="flex space-x-3 justify-end pt-2">
+                <button type="button" id="modal-other-cancel-btn" class="px-4 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition-all">
+                    Cancel
+                </button>
+                <button type="button" id="modal-other-save-btn" class="px-5 py-2 btn-calm-green rounded-xl text-xs font-bold transition-all shadow-md">
+                    Save Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            &copy; 2026 Manas Student Hub. Built locally with zero external tracking.
+        </div>
+    </footer>
+
+    <!-- Load Local Libraries & App Scripts (Offline Mandate) -->
+    <script src="js/chart.umd.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

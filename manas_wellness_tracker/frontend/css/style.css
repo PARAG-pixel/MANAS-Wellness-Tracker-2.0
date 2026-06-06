@@ -1,0 +1,301 @@
+/* Manas Student Wellness Tracker: Calm Sage & Cream CSS Theme System */
+
+/* Load relaxed Quicksand and Chewy Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-base: 100 20% 97%;         /* Light Cream/Ivory (#fcfbfa) */
+    --bg-surface: 0 0% 100%;        /* Pure White (#ffffff) */
+    
+    --primary: 105 24% 25%;         /* Soothing Forest Green (#2c3d2a) */
+    --primary-light: 105 24% 92%;   /* Soft Green Tint (#eef3ee) */
+    --secondary: 239 84% 67%;       /* Calming Lavender (#7f8cf8) */
+    
+    --text-primary: 105 25% 12%;    /* Deep Forest Green/Charcoal (#172416) */
+    --text-muted: 105 12% 38%;      /* Sage Grey (#546552) */
+    
+    --accent-emerald: 161 68% 38%;  /* Recovery Green (#128f68) */
+    --accent-amber: 38 92% 48%;     /* Alert Amber (#d9a306) */
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(44, 61, 42, 0.06), 0 2px 4px -1px rgba(44, 61, 42, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(44, 61, 42, 0.08), 0 4px 6px -2px rgba(44, 61, 42, 0.04);
+}
+
+body {
+    font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+    font-size: 1.08rem; /* Slightly larger body font for better view */
+    background: 
+        radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        #d4e6d9; /* Richer Soothing Sage Green Base */
+    color: #172416;
+    transition: background-color 0.3s ease;
+}
+
+/* Relaxed Typography */
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Chewy', cursive;
+    color: #172416;
+    letter-spacing: 0.03em;
+}
+
+/* Text sizes boosted for better view */
+.text-xs { font-size: 0.875rem; }
+.text-sm { font-size: 1.0rem; }
+.text-base { font-size: 1.15rem; }
+.text-lg { font-size: 1.3rem; }
+.text-xl { font-size: 1.55rem; }
+.text-2xl { font-size: 1.85rem; }
+.text-3xl { font-size: 2.4rem; }
+
+/* Metallic Forest-Emerald Text Gradient */
+.title-t1 {
+    font-family: 'Chewy', cursive;
+    background: linear-gradient(135deg, #172416 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(44, 61, 42, 0.05));
+}
+
+.title-t1-large {
+    font-size: 2.5rem;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* Soothing Panels */
+.interactive-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(44, 61, 42, 0.08);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(16, 185, 129, 0.25);
+    background: #ffffff;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Step Wizard Progress Dots */
+.progress-step {
+    transition: all 0.3s ease;
+    font-family: 'Chewy', cursive;
+}
+.progress-step.active {
+    background-color: #10b981; /* Calming green active dot */
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+.progress-step.completed {
+    background-color: #047857;
+}
+
+/* Chat Bubbles */
+.chat-bubble-agent {
+    background-color: #f1f6f0;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    border: 1px solid rgba(44, 61, 42, 0.06);
+    color: #172416;
+}
+.chat-bubble-user {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%); /* Calming green user bubble */
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.15);
+}
+
+/* Option Pill Buttons */
+.option-pill {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    background: #ffffff;
+    border: 1px solid rgba(44, 61, 42, 0.1);
+    color: #546552;
+}
+.option-pill:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.03);
+}
+input[type="radio"]:checked + .option-pill {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    font-weight: 600;
+}
+
+/* Cognitive Game Windows */
+.game-canvas {
+    background-color: #ffffff;
+    border: 1px solid rgba(44, 61, 42, 0.1);
+    border-radius: 1.25rem;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(44, 61, 42, 0.02);
+}
+
+/* Stroop Color Word Buttons */
+.color-btn {
+    transition: all 0.15s ease;
+    border: 2px solid transparent;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+}
+.color-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Reaction Alertness Test box states */
+.reaction-box {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.05s ease;
+}
+.reaction-wait {
+    background-color: #fca5a5; /* Warning soft red-pink */
+}
+.reaction-go {
+    background-color: #6ee7b7; /* Success vibrant green-blue */
+}
+.reaction-result {
+    background-color: #f3f4f6; /* Neutral grey */
+}
+
+/* Custom Sliders */
+input[type="range"] {
+    accent-color: #10b981;
+}
+
+/* Score Circle Dashboard */
+.score-circle {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, white 82%, transparent 83% 100%),
+                conic-gradient(#10b981 calc(var(--score-pct) * 1%), #e2ebdf 0); /* Green progress conic */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+}
+
+.score-circle-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+}
+
+/* Carousel Stretches / Tips */
+.carousel-slide-item {
+    transition: all 0.25s ease;
+    border: 1px solid rgba(44, 61, 42, 0.1);
+}
+.carousel-slide-item:hover {
+    border-color: #10b981;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Color and Button Utility Overrides (safeguard against purged tailwind) */
+.bg-emerald-50 { background-color: #f0fdf4 !important; }
+.bg-emerald-100 { background-color: #d1fae5 !important; }
+.bg-emerald-600 { background-color: #059669 !important; }
+.bg-emerald-700 { background-color: #047857 !important; }
+.bg-emerald-800 { background-color: #065f46 !important; }
+
+.hover\:bg-emerald-500:hover { background-color: #10b981 !important; }
+.hover\:bg-emerald-600:hover { background-color: #059669 !important; }
+
+.text-emerald-600 { color: #059669 !important; }
+.text-emerald-700 { color: #047857 !important; }
+.text-emerald-800 { color: #065f46 !important; }
+
+.border-emerald-100 { border-color: #d1fae5 !important; }
+.border-emerald-200 { border-color: #a7f3d0 !important; }
+.border-emerald-250 { border-color: #86efac !important; }
+.border-emerald-300 { border-color: #6ee7b7 !important; }
+.border-emerald-500 { border-color: #10b981 !important; }
+
+.bg-slate-50 { background-color: #f8fafc !important; }
+.bg-slate-100 { background-color: #f1f5f9 !important; }
+.text-slate-400 { color: #94a3b8 !important; }
+.text-slate-500 { color: #64748b !important; }
+.text-slate-600 { color: #475569 !important; }
+.text-slate-700 { color: #334155 !important; }
+.text-slate-800 { color: #1e293b !important; }
+.border-slate-100 { border-color: #f1f5f9 !important; }
+.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-300 { border-color: #cbd5e1 !important; }
+.border-slate-350 { border-color: #cbd5e1 !important; }
+.text-white { color: #ffffff !important; }
+
+/* Gradients */
+.bg-gradient-to-r {
+    background-image: linear-gradient(to right, var(--tw-gradient-stops)) !important;
+}
+.from-emerald-600 {
+    --tw-gradient-from: #059669 !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(5, 150, 105, 0)) !important;
+}
+.to-teal-600 {
+    --tw-gradient-to: #0d9488 !important;
+}
+.hover\:from-emerald-500:hover {
+    --tw-gradient-from: #10b981 !important;
+}
+.hover\:to-teal-500:hover {
+    --tw-gradient-to: #14b8a6 !important;
+}
+
+/* Custom buttons */
+.btn-calm-green {
+    background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-calm-green:hover {
+    background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%) !important;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+    transform: translateY(-1px);
+}
+.btn-calm-green:active {
+    transform: scale(0.98);
+}
